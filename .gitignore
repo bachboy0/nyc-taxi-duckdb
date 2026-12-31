@@ -6,3 +6,4 @@ data/gold/*
 !data/gold/.gitkeep
 __pycache__/
 *.duckdb
+.venv/
