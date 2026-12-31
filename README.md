@@ -13,14 +13,32 @@ An exercise project: one month of NYC yellow taxi trip records, aggregated and v
 ## Usage
 
 ```bash
-pip install duckdb
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 python src/fetch_data.py
 ```
 
 The data is official NYC TLC open data, free and without an account.
-Downloaded files go to data/bronze/ and are not included in the repository.
+Downloaded files go to `data/bronze/` and are not included in the repository.
+
+### Exploring with the DuckDB CLI
+
+For quick exploration, use the DuckDB CLI directly:
+
+```bash
+curl https://install.duckdb.org | sh
+duckdb
+```
+
+```sql
+DESCRIBE SELECT * FROM 'data/bronze/yellow_tripdata_2026-10.parquet';
+SELECT * FROM 'data/bronze/yellow_tripdata_2026-10.parquet' LIMIT 5;
+```
+
+Exploration happens in the CLI; repeatable processing is written as Python scripts.
 
 ## Workflow
 
-For each question, leave a memo in memo/ with a one-line prediction, the SQL, the result, and a verdict.
+For each question, leave a memo in `memo/` with a one-line prediction, the SQL, the result, and a verdict.
 One question per session; no daily quota.
